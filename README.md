@@ -2,9 +2,9 @@
 
 English | [中文](README.zh_cn.md)
 
-Teleport commands for **Minecraft 26.3** on **Fabric**. Works in singleplayer and on Fabric servers.
+Teleport commands for **Minecraft 26.4** on **Fabric**. Works in singleplayer and on Fabric servers.
 
-![Minecraft](https://img.shields.io/badge/Minecraft-26.3-brightgreen)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.4-brightgreen)
 ![Fabric](https://img.shields.io/badge/Loader-Fabric-blue)
 ![Java](https://img.shields.io/badge/Java-25-orange)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
@@ -64,7 +64,7 @@ The key is `oh_my_teleport.msg.dimension.` + the dimension id with `:` replaced 
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.0 or newer.
+1. Install [Fabric Loader](https://fabricmc.net/use/) 0.20.1 or newer.
 2. Install [Fabric API](https://modrinth.com/mod/fabric-api).
 3. Drop the jar from [Releases](../../releases) into your `mods/` folder.
 
@@ -78,7 +78,7 @@ Requires **JDK 25**, both for the toolchain and for the Gradle daemon itself.
 JAVA_HOME=/path/to/jdk-25 ./gradlew build
 ```
 
-The jar is written to `build/libs/oh_my_teleport-fabric-mc26.3-v1.0.0.jar`. Do not install the `-sources.jar`.
+The jar is written to `build/libs/oh_my_teleport-fabric-mc26.4-v1.0.0.jar`. Do not install the `-sources.jar`.
 
 Tests:
 

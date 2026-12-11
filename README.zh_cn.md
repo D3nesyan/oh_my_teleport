@@ -2,9 +2,9 @@
 
 [English](README.md) | 中文
 
-**Minecraft 26.3**（Fabric）的传送命令 mod，单人与 Fabric 服务器都能用。
+**Minecraft 26.4**（Fabric）的传送命令 mod，单人与 Fabric 服务器都能用。
 
-![Minecraft](https://img.shields.io/badge/Minecraft-26.3-brightgreen)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.4-brightgreen)
 ![Fabric](https://img.shields.io/badge/Loader-Fabric-blue)
 ![Java](https://img.shields.io/badge/Java-25-orange)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
@@ -64,7 +64,7 @@
 
 ## 安装
 
-1. 安装 [Fabric Loader](https://fabricmc.net/use/) 0.20.0 或更新版本。
+1. 安装 [Fabric Loader](https://fabricmc.net/use/) 0.20.1 或更新版本。
 2. 安装 [Fabric API](https://modrinth.com/mod/fabric-api)。
 3. 把 [Releases](../../releases) 里的 jar 丢进 `mods/`。
 
@@ -78,7 +78,7 @@
 JAVA_HOME=/path/to/jdk-25 ./gradlew build
 ```
 
-产物在 `build/libs/oh_my_teleport-fabric-mc26.3-v1.0.0.jar`。`-sources.jar` 只在调试时用，不要丢进 `mods/`。
+产物在 `build/libs/oh_my_teleport-fabric-mc26.4-v1.0.0.jar`。`-sources.jar` 只在调试时用，不要丢进 `mods/`。
 
 测试：
 

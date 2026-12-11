@@ -5,9 +5,9 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.ratoriku.ohmyteleport.core.NameRules;
@@ -20,7 +20,9 @@ import com.ratoriku.ohmyteleport.text.Messages;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -41,23 +43,23 @@ public final class WarpCommand {
 		dispatcher.register(Commands.literal("warp")
 				.executes(WarpCommand::listWarps)
 				.then(Commands.literal("set")
-						.then(Commands.argument("name", StringArgumentType.word())
+						.then(Commands.argument("name", StringArgument.word())
 								.executes(WarpCommand::setWarp)))
 				.then(Commands.literal("del")
-						.then(Commands.argument("name", StringArgumentType.word())
-								.suggests(WarpCommand::suggestWarps)
+						.then(Commands.argument("name", StringArgument.word())
+								.suggests(warpSuggestions())
 								.executes(WarpCommand::deleteWarp)))
 				.then(Commands.literal("list")
 						.executes(WarpCommand::listWarps))
-				.then(Commands.argument("name", StringArgumentType.word())
-						.suggests(WarpCommand::suggestWarps)
+				.then(Commands.argument("name", StringArgument.word())
+						.suggests(warpSuggestions())
 						.executes(WarpCommand::goWarp)));
 	}
 
 	private static int setWarp(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
 		CommandSourceStack source = context.getSource();
 		ServerPlayer player = source.getPlayerOrException();
-		String name = NameRules.normalize(StringArgumentType.getString(context, "name"));
+		String name = NameRules.normalize(StringArgument.getString(context, "name"));
 		if (name == null) {
 			Messages.failure(source, "invalid_name",
 					"That name cannot be used. Use up to 32 characters without spaces.");
@@ -80,7 +82,7 @@ public final class WarpCommand {
 	private static int goWarp(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
 		CommandSourceStack source = context.getSource();
 		ServerPlayer player = source.getPlayerOrException();
-		String name = NameRules.normalize(StringArgumentType.getString(context, "name"));
+		String name = NameRules.normalize(StringArgument.getString(context, "name"));
 		if (name == null) {
 			Messages.failure(source, "invalid_name",
 					"That name cannot be used. Use up to 32 characters without spaces.");
@@ -106,7 +108,7 @@ public final class WarpCommand {
 	private static int deleteWarp(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
 		CommandSourceStack source = context.getSource();
 		ServerPlayer player = source.getPlayerOrException();
-		String name = NameRules.normalize(StringArgumentType.getString(context, "name"));
+		String name = NameRules.normalize(StringArgument.getString(context, "name"));
 		if (name == null) {
 			Messages.failure(source, "invalid_name",
 					"That name cannot be used. Use up to 32 characters without spaces.");
@@ -142,10 +144,15 @@ public final class WarpCommand {
 		return PlayerDataSavedData.get(TeleportPoints.serverOf(player)).dataFor(player.getUUID()).warps();
 	}
 
-	private static CompletableFuture<Suggestions> suggestWarps(CommandContext<CommandSourceStack> context,
-			SuggestionsBuilder builder) {
-		ServerPlayer player = context.getSource().getPlayer();
-		List<String> names = player == null ? List.of() : warps(player).names();
-		return SharedSuggestionProvider.suggest(names, builder);
+	private static SuggestionProvider<CommandSourceStack> warpSuggestions() {
+		return SuggestionProviders.serverOnly((server, context, builder) -> suggestWarps(context, builder));
+	}
+
+	private static CompletableFuture<Suggestions> suggestWarps(
+			CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder) {
+		if (!(context.getSource().entity() instanceof ServerPlayer player)) {
+			return builder.buildFuture();
+		}
+		return SuggestionContext.suggest(warps(player).names(), builder);
 	}
 }

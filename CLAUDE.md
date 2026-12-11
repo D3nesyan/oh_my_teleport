@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`oh_my_teleport` — a Fabric mod for **Minecraft 26.3** adding `/back`, `/tpa` + `/tpaccept`, `/home` + `/sethome`, and personal `/warp` points. Works in singleplayer and on Fabric servers.
+`oh_my_teleport` — a Fabric mod for **Minecraft 26.4** adding `/back`, `/tpa` + `/tpaccept`, `/home` + `/sethome`, and personal `/warp` points. Works in singleplayer and on Fabric servers.
 
 ## Build and test
 
-Every Gradle invocation needs **JDK 25**, because Loom refuses to configure on an older Gradle daemon ("Dependency requires at least JVM runtime version 25"). This machine has JDK 25 only at `~/.jdks/jdk-25.0.4.1+1`; `JAVA_HOME` defaults to JDK 24, which fails. Loom 1.19.1 also requires **Gradle 9.8.0+**, so the wrapper is pinned there (9.7.1 fails at configuration).
+Every Gradle invocation needs **JDK 25**, because Loom refuses to configure on an older Gradle daemon ("Dependency requires at least JVM runtime version 25"). This machine has JDK 25 only at `~/.jdks/jdk-25.0.4.1+1`; `JAVA_HOME` defaults to JDK 24, which fails. Loom 1.20.1 is used with **Gradle 9.9.4**, which is what the wrapper is pinned to.
 
 ```bash
 JAVA_HOME="C:/Users/Ratoriku/.jdks/jdk-25.0.4.1+1" ./gradlew build        # compile + unit tests + jar
@@ -22,14 +22,14 @@ JAVA_HOME="C:/Users/Ratoriku/.jdks/jdk-25.0.4.1+1" ./gradlew runServer    # dev 
 
 Unit tests report nothing on success — read `build/test-results/test/*.xml` to confirm counts. Gametest results land in `build/junit.xml`.
 
-## Non-obvious platform facts (26.3)
+## Non-obvious platform facts (26.4)
 
 Minecraft 26.1 was the first unobfuscated release. **Yarn no longer exists** (last version `1.21.11+build.6`), there is no `yarn_mappings` and no `mappings` dependency, and all code uses **Mojang names**: `Component` (not `Text`), `net.minecraft.resources.Identifier` (not `ResourceLocation`), `ServerPlayer`/`ServerLevel`/`Level`. The Loom plugin id is `net.fabricmc.fabric-loom` and it does not remap (`implementation`, not `modImplementation`; plain `jar`, not `remapJar`).
 
 Online tutorials and older mod source are wrong about this. **To settle any API question, run `javap` against the real jar** rather than trusting docs (docs.fabricmc.net lags at 26.2):
 
 ```bash
-~/.jdks/jdk-25.0.4.1+1/bin/javap -cp ~/.gradle/caches/fabric-loom/26.3/minecraft-merged.jar net.minecraft.server.level.ServerPlayer
+~/.jdks/jdk-25.0.4.1+1/bin/javap -cp ~/.gradle/caches/fabric-loom/26.4/minecraft-merged.jar net.minecraft.server.level.ServerPlayer
 ```
 
 Renames that have already bitten here: `ResourceKey.location()` → `identifier()`; `Entity.getServer()` is gone (use `player.level().getServer()`); `GameProfile.getName()` → `name()` (authlib 10 made it a record); `sendFeedback`/`sendError` → `sendSuccess(Supplier<Component>, boolean)`/`sendFailure(Component)`; `PersistentState` → `SavedData`; `suggestMatching` → `SharedSuggestionProvider.suggest`.

@@ -26,7 +26,7 @@ public final class TeleportPoints {
 	/**
 	 * The server a player is on.
 	 *
-	 * <p>26.3 has no {@code Entity.getServer()}, so this goes through the level they are in.
+	 * <p>Minecraft 26.x has no {@code Entity.getServer()}, so this goes through the level they are in.
 	 */
 	public static MinecraftServer serverOf(ServerPlayer player) {
 		return player.level().getServer();
