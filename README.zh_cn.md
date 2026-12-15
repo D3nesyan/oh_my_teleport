@@ -78,7 +78,7 @@
 JAVA_HOME=/path/to/jdk-25 ./gradlew build
 ```
 
-产物在 `build/libs/oh_my_teleport-fabric-mc26.4-v1.0.0.jar`。`-sources.jar` 只在调试时用，不要丢进 `mods/`。
+产物在 `build/libs/oh_my_teleport-fabric-mc26.4-v1.1.0.jar`。`-sources.jar` 只在调试时用，不要丢进 `mods/`。
 
 测试：
 

@@ -78,7 +78,7 @@ Requires **JDK 25**, both for the toolchain and for the Gradle daemon itself.
 JAVA_HOME=/path/to/jdk-25 ./gradlew build
 ```
 
-The jar is written to `build/libs/oh_my_teleport-fabric-mc26.4-v1.0.0.jar`. Do not install the `-sources.jar`.
+The jar is written to `build/libs/oh_my_teleport-fabric-mc26.4-v1.1.0.jar`. Do not install the `-sources.jar`.
 
 Tests:
 
